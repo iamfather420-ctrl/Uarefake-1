@@ -30,6 +30,8 @@ import { Route as SpaceProofsRouteImport } from './routes/space/proofs'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSkuRouteImport } from './routes/store.$sku'
 import { Route as ApiPaypalWebhookRouteImport } from './routes/api.paypal.webhook'
+import { Route as SolveRouteImport } from './routes/solve'
+import { Route as ApiSolvexProblemsRouteImport } from './routes/api.solvex.problems'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -136,6 +138,16 @@ const ApiPaypalWebhookRoute = ApiPaypalWebhookRouteImport.update({
   path: '/api/paypal/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolveRoute = SolveRouteImport.update({
+  id: '/solve',
+  path: '/solve',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSolvexProblemsRoute = ApiSolvexProblemsRouteImport.update({
+  id: '/api/solvex/problems',
+  path: '/api/solvex/problems',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -159,6 +171,8 @@ export interface FileRoutesByFullPath {
   '/space/': typeof SpaceIndexRoute
   '/store/': typeof StoreIndexRoute
   '/api/paypal/webhook': typeof ApiPaypalWebhookRoute
+  '/solve': typeof SolveRoute
+  '/api/solvex/problems': typeof ApiSolvexProblemsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -179,6 +193,8 @@ export interface FileRoutesByTo {
   '/space': typeof SpaceIndexRoute
   '/store': typeof StoreIndexRoute
   '/api/paypal/webhook': typeof ApiPaypalWebhookRoute
+  '/solve': typeof SolveRoute
+  '/api/solvex/problems': typeof ApiSolvexProblemsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -203,6 +219,8 @@ export interface FileRoutesById {
   '/space/': typeof SpaceIndexRoute
   '/store/': typeof StoreIndexRoute
   '/api/paypal/webhook': typeof ApiPaypalWebhookRoute
+  '/solve': typeof SolveRoute
+  '/api/solvex/problems': typeof ApiSolvexProblemsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -228,6 +246,8 @@ export interface FileRouteTypes {
     | '/space/'
     | '/store/'
     | '/api/paypal/webhook'
+    | '/solve'
+    | '/api/solvex/problems'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -248,6 +268,8 @@ export interface FileRouteTypes {
     | '/space'
     | '/store'
     | '/api/paypal/webhook'
+    | '/solve'
+    | '/api/solvex/problems'
   id:
     | '__root__'
     | '/'
@@ -271,6 +293,8 @@ export interface FileRouteTypes {
     | '/space/'
     | '/store/'
     | '/api/paypal/webhook'
+    | '/solve'
+    | '/api/solvex/problems'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -285,6 +309,8 @@ export interface RootRouteChildren {
   SpaceRoute: typeof SpaceRouteWithChildren
   StoreRoute: typeof StoreRouteWithChildren
   ApiPaypalWebhookRoute: typeof ApiPaypalWebhookRoute
+  SolveRoute: typeof SolveRoute
+  ApiSolvexProblemsRoute: typeof ApiSolvexProblemsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -436,6 +462,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPaypalWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solve': {
+      id: '/solve'
+      path: '/solve'
+      fullPath: '/solve'
+      preLoaderRoute: typeof SolveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/solvex/problems': {
+      id: '/api/solvex/problems'
+      path: '/api/solvex/problems'
+      fullPath: '/api/solvex/problems'
+      preLoaderRoute: typeof ApiSolvexProblemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solve': {
+      id: '/solve'
+      path: '/solve'
+      fullPath: '/solve'
+      preLoaderRoute: typeof SolveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/solvex/problems': {
+      id: '/api/solvex/problems'
+      path: '/api/solvex/problems'
+      fullPath: '/api/solvex/problems'
+      preLoaderRoute: typeof ApiSolvexProblemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -497,6 +551,8 @@ const rootRouteChildren: RootRouteChildren = {
   SpaceRoute: SpaceRouteWithChildren,
   StoreRoute: StoreRouteWithChildren,
   ApiPaypalWebhookRoute: ApiPaypalWebhookRoute,
+  SolveRoute: SolveRoute,
+  ApiSolvexProblemsRoute: ApiSolvexProblemsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
