@@ -248,12 +248,6 @@ export interface FileRouteTypes {
     | '/api/paypal/webhook'
     | '/solve'
     | '/api/solvex/problems'
-    | '/solve'
-    | '/api/solvex/problems'
-    | '/solve'
-    | '/api/solvex/problems'
-    | '/solve'
-    | '/api/solvex/problems'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
