@@ -252,6 +252,8 @@ export interface FileRouteTypes {
     | '/api/solvex/problems'
     | '/solve'
     | '/api/solvex/problems'
+    | '/solve'
+    | '/api/solvex/problems'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -272,6 +274,8 @@ export interface FileRouteTypes {
     | '/space'
     | '/store'
     | '/api/paypal/webhook'
+    | '/solve'
+    | '/api/solvex/problems'
   id:
     | '__root__'
     | '/'
@@ -295,6 +299,8 @@ export interface FileRouteTypes {
     | '/space/'
     | '/store/'
     | '/api/paypal/webhook'
+    | '/solve'
+    | '/api/solvex/problems'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -460,6 +466,20 @@ declare module '@tanstack/react-router' {
       path: '/api/paypal/webhook'
       fullPath: '/api/paypal/webhook'
       preLoaderRoute: typeof ApiPaypalWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solve': {
+      id: '/solve'
+      path: '/solve'
+      fullPath: '/solve'
+      preLoaderRoute: typeof SolveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/solvex/problems': {
+      id: '/api/solvex/problems'
+      path: '/api/solvex/problems'
+      fullPath: '/api/solvex/problems'
+      preLoaderRoute: typeof ApiSolvexProblemsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solve': {
