@@ -44,6 +44,11 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
+                <Link to="/solve">
+                  Submit a business problem <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline">
                 <Link to="/store">
                   Enter storefront <ArrowRight className="size-4" />
                 </Link>
