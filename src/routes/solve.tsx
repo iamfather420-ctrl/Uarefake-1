@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { PageShell } from "@/components/nav";
 
 type EngineResult = Record<string, unknown>;
@@ -18,7 +18,7 @@ function SolvePage() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<EngineResult | null>(null);
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError("");
@@ -128,7 +128,7 @@ function SolvePage() {
   );
 }
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
+function Field({ label, required, children }: { label: string; required?: boolean; children: ReactNode }) {
   return <label className="grid gap-2 text-xs font-medium text-muted"><span>{label}{required ? " *" : ""}</span>{children}</label>;
 }
 
